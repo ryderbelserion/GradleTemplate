@@ -1,32 +1,32 @@
 [versions]
 ## Paper API
-paperweight = "2.0.0-beta.21" # https://github.com/PaperMC/paperweight
+paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight
 adventure = "5.2.0" # https://github.com/KyoriPowered/adventure
-run-paper = "3.0.2" # https://github.com/jpenilla/run-task
+run-paper = "3.1.0" # https://github.com/jpenilla/run-task
 velocity = "3.5.0-SNAPSHOT" # https://github.com/PaperMC/Velocity
-paper = "26.1.2.build.+" # https://github.com/PaperMC/Paper
+paper = "26.3.build.+" # https://github.com/PaperMC/Paper
 
 ## Minecraft API
-minecraft = "26.1.2" # https://minecraft.net
+minecraft = "26.3" # https://minecraft.net
 
 ## Other API
-fusion = "4.44.0" # https://github.com/ryderbelserion/Fusion
+fusion = "4.68.0" # https://github.com/ryderbelserion/Fusion
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
 
 ## Fabric API
-fabric-loader = "0.19.2" # https://fabricmc.net/develop/
-fabric-loom = "1.16-SNAPSHOT" # https://fabricmc.net/develop/
-fabric-api = "0.150.0+26.1.2" # https://fabricmc.net/develop/
+fabric-loader = "0.20.1" # https://fabricmc.net/develop/
+fabric-loom = "1.19-SNAPSHOT" # https://fabricmc.net/develop/
+fabric-api = "0.166.2+26.3" # https://fabricmc.net/develop/
 
 ## Gradle Plugins
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin
 curseforge = "1.1.26" # https://github.com/Darkhax/CurseForgeGradle
-minotaur = "2.9.0" # https://github.com/modrinth/minotaur
-feather = "0.6.1" # https://github.com/ryderbelserion/Feather
+minotaur = "2.10.0" # https://github.com/modrinth/minotaur
+feather = "0.8.2" # https://github.com/ryderbelserion/Feather
 hangar = "0.1.4" # https://github.com/HangarMC/hangar-publish-plugin
-shadow = "9.6.0" # https://github.com/GradleUp/shadow
+shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
 [plugins]
 # https://github.com/mfnalex/gradle-fix-javadoc-plugin
