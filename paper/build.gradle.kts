@@ -3,3 +3,13 @@ plugins {
 }
 
 project.group = "${rootProject.group}.paper"
+
+dependencies {
+    implementation(project(":loader"))
+}
+
+tasks {
+    shadowJar {
+        archiveFileName.set("gradle.jarinjar")
+    }
+}

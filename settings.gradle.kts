@@ -8,4 +8,28 @@ pluginManagement {
 
 rootProject.name = "GradleTemplate"
 
-include("paper")
+include("paper", "loader")
+
+listOf(
+    "paper/loader" to "paper-loader"
+).forEach {
+    includeProject(it.first, it.second)
+}
+
+fun includeProject(name: String) {
+    includeProject(name) {
+        this.name = name
+    }
+}
+
+fun includeProject(folder: String, name: String) {
+    includeProject(name) {
+        this.name = name
+        this.projectDir = file(folder)
+    }
+}
+
+fun includeProject(name: String, block: ProjectDescriptor.() -> Unit) {
+    include(name)
+    project(":$name").apply(block)
+}
