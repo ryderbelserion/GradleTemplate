@@ -1,6 +1,6 @@
 package com.ryderbelserion.gradle.fabric;
 
-import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
+import com.ryderbelserion.masher.loader.MasherBootstrap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

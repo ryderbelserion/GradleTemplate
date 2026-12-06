@@ -1,7 +1,7 @@
 package com.ryderbelserion.loader.fabric;
 
-import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
-import com.ryderbelserion.masher.paper.loader.objects.reflection.CustomClassLoader;
+import com.ryderbelserion.masher.loader.MasherBootstrap;
+import com.ryderbelserion.masher.loader.objects.reflection.CustomClassLoader;
 import net.fabricmc.api.DedicatedServerModInitializer;
 
 @SuppressWarnings("resource")

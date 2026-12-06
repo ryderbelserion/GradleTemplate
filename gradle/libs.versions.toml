@@ -11,7 +11,7 @@ minecraft = "26.3" # https://minecraft.net
 
 ## Ryder API
 fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
-masher = "1.1.0" # https://github.com/ryderbelserion/Masher
+masher = "1.2.0" # https://github.com/ryderbelserion/Masher
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
