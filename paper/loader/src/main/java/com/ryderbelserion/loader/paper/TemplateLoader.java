@@ -1,15 +1,15 @@
-package com.ryderbelserion.loader;
+package com.ryderbelserion.loader.paper;
 
-import com.ryderbelserion.bootstrap.FusionBootstrap;
-import com.ryderbelserion.bootstrap.objects.CustomClassLoader;
+import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
+import com.ryderbelserion.masher.paper.loader.objects.reflection.CustomClassLoader;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class TemplateLoader extends JavaPlugin {
 
     private static final String BOOTSTRAP_CLASS = "com.ryderbelserion.gradle.paper.GradleTemplate";
-    private static final String JAR_NAME = "gradle.jarinjar";
+    private static final String JAR_NAME = "paper.jarinjar";
 
-    private final FusionBootstrap bootstrap;
+    private final MasherBootstrap bootstrap;
 
     @SuppressWarnings("resource")
     public TemplateLoader() {

@@ -17,7 +17,7 @@
   "entrypoints" : {
     "client" : [],
     "server": [
-      "com.ryderbelserion.gradle.fabric.GradleTemplate"
+      "com.ryderbelserion.loader.fabric.TemplateLoader"
     ]
   },
   "depends" : {

@@ -8,10 +8,11 @@ pluginManagement {
 
 rootProject.name = "GradleTemplate"
 
-include("paper", "loader")
+include("paper", "fabric")
 
 listOf(
-    "paper/loader" to "paper-loader"
+    "paper/loader" to "paper-loader",
+    "fabric/loader" to "fabric-loader",
 ).forEach {
     includeProject(it.first, it.second)
 }

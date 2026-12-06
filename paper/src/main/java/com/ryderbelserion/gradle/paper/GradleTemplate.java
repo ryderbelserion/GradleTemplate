@@ -1,10 +1,10 @@
 package com.ryderbelserion.gradle.paper;
 
-import com.ryderbelserion.bootstrap.FusionBootstrap;
+import com.ryderbelserion.masher.paper.loader.MasherBootstrap;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class GradleTemplate implements FusionBootstrap {
+public class GradleTemplate implements MasherBootstrap {
 
     private final ComponentLogger logger;
     private final JavaPlugin plugin;

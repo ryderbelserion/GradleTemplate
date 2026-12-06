@@ -5,11 +5,11 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":loader"))
+    compileOnly(libs.masher)
 }
 
 tasks {
-    shadowJar {
-        archiveFileName.set("gradle.jarinjar")
+    jar {
+        archiveFileName.set("${project.name}.jarinjar")
     }
 }

@@ -9,8 +9,9 @@ paper = "26.3.build.+" # https://github.com/PaperMC/Paper
 ## Minecraft API
 minecraft = "26.3" # https://minecraft.net
 
-## Other API
-fusion = "4.68.0" # https://github.com/ryderbelserion/Fusion
+## Ryder API
+fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
+masher = "1.1.0" # https://github.com/ryderbelserion/Masher
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
@@ -64,6 +65,9 @@ fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", versio
 fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref = "fusion" }
 fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
 fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
+
+# https://github.com/ryderbelserion/Masher
+masher = { module = "com.ryderbelserion.masher:loader", version.ref = "masher" }
 
 # https://fabricmc.net/develop/
 fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }

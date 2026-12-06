@@ -21,7 +21,7 @@ tasks {
 
         archiveClassifier = ""
 
-        val files = subprojects.filter { it.name != "common" && it.name != "api" }.mapNotNull {
+        val files = subprojects.filter { it.name.contains("loader") }.mapNotNull {
             val file = it.tasks.jar.get().archiveFile
 
             if (file.isPresent) {
