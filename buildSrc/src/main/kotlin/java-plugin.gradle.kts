@@ -1,19 +1,20 @@
 plugins {
-    id("com.ryderbelserion.feather.core")
+    id("com.gradleup.shadow")
 
     `java-library`
 }
 
-val libs = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
-
 repositories {
-    maven("https://repo.crazycrew.us/releases/")
-
     mavenCentral()
+
+    maven("https://repo.crazycrew.us/releases/")
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+        vendor.set(JvmVendorSpec.AMAZON)
+    }
 }
 
 tasks {
@@ -26,34 +27,23 @@ tasks {
         filteringCharset = Charsets.UTF_8.name()
 
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
 
-        inputs.properties(
-            // global
-            "artifact" to rootProject.name,
-            "group" to project.group,
-            "version" to rootProject.version,
-            "description" to rootProject.description.toString(),
+    shadowJar {
+        archiveClassifier.set("")
 
-            // fabric
-            "id" to rootProject.name.lowercase(),
-            "fabricloader" to libs.findVersion("fabric-loader").get(),
+        mergeServiceFiles()
 
-            // generic
-            "minecraft" to libs.findVersion("minecraft").get(),
+        filesMatching("META-INF/**") {
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+    }
 
-            // website
-            "website" to "https://github.com/${rootProject.property("repository_owner")}/${rootProject.name}",
+    build {
+        dependsOn(shadowJar)
+    }
 
-            "current_commit" to rootProject.ext.get("current_commit").toString(),
-            "previous_commit" to rootProject.ext.get("previous_commit").toString()
-        )
-
-        with(copySpec {
-            include("*paper-plugin.yml", "*fabric.mod.json", "*version.json")
-
-            from("src/main/resources") {
-                expand(inputs.properties)
-            }
-        })
+    jar {
+        enabled = false
     }
 }

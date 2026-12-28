@@ -1,8 +1,0 @@
-name: '${artifact}'
-main: 'com.ryderbelserion.loader.paper.TemplateLoader'
-
-version: '${version}'
-api-version: '${minecraft}'
-description: '${description}'
-
-folia-supported: true
