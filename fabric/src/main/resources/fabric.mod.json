@@ -17,13 +17,13 @@
   "entrypoints" : {
     "client" : [],
     "server": [
-      "com.ryderbelserion.loader.fabric.TemplateLoader"
+      "com.ryderbelserion.fabric.GradleTemplate"
     ]
   },
   "depends" : {
     "fabricloader" : ">=${fabricloader}",
     "minecraft" : "${minecraft}",
-    "java" : ">=21",
+    "java" : ">=25",
     "fabric-api" : "*"
   }
 }

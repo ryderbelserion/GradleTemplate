@@ -27,6 +27,6 @@ modrinth {
     detectLoaders = false
 
     dependencies {
-        optional.project("PlaceholderAPI")
+        optional.project("placeholderapi")
     }
 }

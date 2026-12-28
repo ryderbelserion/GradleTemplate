@@ -2,52 +2,46 @@ import utils.convertList
 import utils.updateMarkdown
 
 plugins {
+    id("xyz.jpenilla.run-paper")
     id("modrinth-plugin")
     id("hangar-plugin")
 
-    `java-plugin`
+    `shadow-plugin`
 }
 
 val git = feather.builder
 
-// https://github.com/granny/Pl3xMap/blob/0547bbba3f0b7468db17983412e95bf59a1a0b7d/build.gradle.kts#L10
 tasks {
-    jar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    shadowJar {
+        val plugins = subprojects.map { project -> project.tasks.shadowJar }
 
-        subprojects {
-            dependsOn(project.tasks.build)
+        dependsOn(plugins)
+
+        plugins.forEach { plugin ->
+            from(zipTree(plugin.flatMap { project -> project.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
         }
+    }
 
-        archiveClassifier = ""
+    runPaper.folia.registerTask()
 
-        val files = subprojects.filter { it.name.contains("loader") }.mapNotNull {
-            val file = it.tasks.jar.get().archiveFile
+    runServer {
+        jvmArgs("-Dnet.kyori.ansi.colorLevel=truecolor")
+        jvmArgs("-Dcom.mojang.eula.agree=true")
 
-            if (file.isPresent) {
-                zipTree(file.get().asFile)
-            } else {
-                null
-            }
-        }
+        defaultCharacterEncoding = Charsets.UTF_8.name()
 
-        from(files) {
-            exclude("META-INF/MANIFEST.MF")
-        }
+        minecraftVersion(libs.versions.minecraft.get())
 
-        doFirst {
-            files.forEach { file ->
-                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
-                    manifest.from(it)
-                }
-            }
-        }
+        pluginJars.setFrom(rootProject.tasks.jar)
+
+        runDirectory(rootDir.resolve("run").resolve("paper"))
     }
 }
 
 val releaseType = rootProject.ext.get("release_type").toString()
 val color = rootProject.property("${releaseType.lowercase()}_color").toString()
 val isRelease = releaseType.equals("release", true)
+val isWebhookEnabled: Boolean = System.getenv().getOrDefault("is_webhook_enabled", "true").lowercase() == "true"
 
 val lines = rootProject.ext.get("mc_changelog").toString()
 val result: String = if (lines.length > 1024) {
@@ -61,12 +55,14 @@ val result: String = if (lines.length > 1024) {
 feather {
     targetDirectory = rootProject.rootDir.toPath()
 
-    val origin = git.getNewestCommit(rootProject.property("repository_owner").toString(),rootProject.name, git.utils.getRemoteCommitHash())
+    val origin = git.getNewestCommit(rootProject.property("repository_owner").toString(), rootProject.name, git.utils.getRemoteCommitHash())
 
     discord {
         webhook {
             group(rootProject.name.lowercase())
             task("release-build")
+
+            isEnabled(isWebhookEnabled)
 
             if (System.getenv("BUILD_WEBHOOK") != null) {
                 post(System.getenv("BUILD_WEBHOOK"))
@@ -122,6 +118,8 @@ feather {
         webhook {
             group(rootProject.name.lowercase())
             task("failed-build")
+
+            isEnabled(isWebhookEnabled)
 
             if (System.getenv("BUILD_WEBHOOK") != null) {
                 post(System.getenv("BUILD_WEBHOOK"))

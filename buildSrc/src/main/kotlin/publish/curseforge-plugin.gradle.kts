@@ -19,5 +19,4 @@ tasks.register("publishCurseForge", net.darkhax.curseforgegradle.TaskPublishCurs
     mainFile.releaseType = rootProject.ext.get("release_type").toString().uppercaseFirstChar()
     mainFile.displayName = "${rootProject.version as String}-${project.name}"
     mainFile.changelog = rootProject.file("changelog.md").readText()
-
 }

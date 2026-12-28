@@ -2,27 +2,22 @@
 ## Paper API
 paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight
 adventure = "5.2.0" # https://github.com/KyoriPowered/adventure
-run-paper = "3.1.0" # https://github.com/jpenilla/run-task
+run-paper = "3.2.0" # https://github.com/jpenilla/run-task
 velocity = "3.5.0-SNAPSHOT" # https://github.com/PaperMC/Velocity
-paper = "26.3.build.+" # https://github.com/PaperMC/Paper
+paper = "26.4.1.build.+" # https://github.com/PaperMC/Paper
 
 ## Minecraft API
-minecraft = "26.3" # https://minecraft.net
-
-## Ryder API
-fusion = "4.75.0" # https://github.com/ryderbelserion/Fusion
-masher = "1.2.0" # https://github.com/ryderbelserion/Masher
+minecraft = "26.4.1" # https://minecraft.net
 
 ## Metrics API
 bstats = "3.2.1" # https://bstats.org/docs
 
 ## Fabric API
 fabric-loader = "0.20.1" # https://fabricmc.net/develop/
-fabric-loom = "1.19-SNAPSHOT" # https://fabricmc.net/develop/
-fabric-api = "0.166.2+26.3" # https://fabricmc.net/develop/
+fabric-loom = "1.20-SNAPSHOT" # https://fabricmc.net/develop/
+fabric-api = "0.170.1+26.4.1" # https://fabricmc.net/develop/
 
 ## Gradle Plugins
-fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin
 curseforge = "1.1.26" # https://github.com/Darkhax/CurseForgeGradle
 minotaur = "2.10.0" # https://github.com/modrinth/minotaur
 feather = "0.11.0" # https://github.com/ryderbelserion/Feather
@@ -30,9 +25,6 @@ hangar = "0.1.4" # https://github.com/HangarMC/hangar-publish-plugin
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
 [plugins]
-# https://github.com/mfnalex/gradle-fix-javadoc-plugin
-fix-javadoc = { id = "com.jeff-media.fix-javadoc-plugin", version.ref = "fix-javadoc" }
-
 # https://fabricmc.net/develop/
 fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
 
@@ -59,15 +51,6 @@ shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "s
 run-velocity = { module = "xyz.jpenilla.run-velocity:xyz.jpenilla.run-velocity.gradle.plugin", version.ref = "run-paper" }
 # https://github.com/jpenilla/run-task
 run-paper = { module = "xyz.jpenilla:run-task", version.ref = "run-paper" }
-
-# https://github.com/ryderbelserion/Fusion
-fusion-velocity = { module = "com.ryderbelserion.fusion:fusion-velocity", version.ref = "fusion" }
-fusion-paper = { module = "com.ryderbelserion.fusion:fusion-paper", version.ref = "fusion" }
-fusion-kyori = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
-fusion-core = { module = "com.ryderbelserion.fusion:fusion-kyori", version.ref = "fusion" }
-
-# https://github.com/ryderbelserion/Masher
-masher = { module = "com.ryderbelserion.masher:loader", version.ref = "masher" }
 
 # https://fabricmc.net/develop/
 fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
