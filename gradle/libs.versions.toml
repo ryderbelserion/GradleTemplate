@@ -1,18 +1,23 @@
 [versions]
-## Better Annotations
+## JSpecify API
 jspecify = "1.0.1" # https://jspecify.dev/docs/using/
+
+## Paper API
+papermc = "26.4.1.build.+" # https://papermc.io/
 
 ## Gradle API
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
-#### Publishing Link
-url = "https://repo.crazycrew.us/releases"
 [libraries]
 # https://github.com/GradleUp/shadow/
 shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
 
+# https://papermc.io/
+papermc = { module = "io.papermc.paper:paper-api", version.ref = "papermc" }
+
 # https://jspecify.dev/docs/using/
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+
 [bundles]
 build = [
     "shadow"

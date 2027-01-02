@@ -1,7 +1,7 @@
 plugins {
-    id("com.gradleup.shadow")
-
     `java-library`
+
+    idea
 }
 
 repositories {
@@ -17,6 +17,12 @@ java {
     }
 }
 
+idea {
+    module {
+        isDownloadJavadoc = true
+    }
+}
+
 tasks {
     compileJava {
         options.encoding = Charsets.UTF_8.name()
@@ -27,23 +33,5 @@ tasks {
         filteringCharset = Charsets.UTF_8.name()
 
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    }
-
-    shadowJar {
-        archiveClassifier.set("")
-
-        mergeServiceFiles()
-
-        filesMatching("META-INF/**") {
-            duplicatesStrategy = DuplicatesStrategy.INCLUDE
-        }
-    }
-
-    build {
-        dependsOn(shadowJar)
-    }
-
-    jar {
-        enabled = false
     }
 }
